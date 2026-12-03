@@ -586,3 +586,8 @@
 # log-level-overrides:
 # log-format: text
 # log-file:
+
+# Forward published messages to a Dockge notification endpoint. An empty topic list forwards all topics.
+# dockge-forward-url: http://dockge:5001/api/notifications/push
+# dockge-forward-token: your-dockge-notify-token
+# dockge-forward-topics: dockdesk,mediary-scout,system

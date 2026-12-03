@@ -44,8 +44,9 @@ func dockgeTopicAllowed(allowlist, topic string) bool {
 }
 
 func (s *Server) forwardDockgeNotification(m *model.Message) {
-	endpoint := strings.TrimSpace(s.config.DockgeForwardURL)
-	if endpoint == "" || m.Event != model.MessageEvent || !dockgeTopicAllowed(s.config.DockgeForwardTopics, m.Topic) {
+	config := s.dockgeForward.current.Load()
+	endpoint := config.URL
+	if endpoint == "" || m.Event != model.MessageEvent || !dockgeTopicAllowed(strings.Join(config.Topics, ","), m.Topic) {
 		return
 	}
 	notice := dockgeNotice{
@@ -67,7 +68,7 @@ func (s *Server) forwardDockgeNotification(m *model.Message) {
 	} else if m.Priority == 4 {
 		notice.Level = "warning"
 	}
-	token := strings.TrimSpace(s.config.DockgeForwardToken)
+	token := config.Token
 	go func() {
 		if err := postDockgeNotice(endpoint, token, notice); err != nil {
 			log.Tag(tagPublish).Field("topic", notice.SourceID).Err(err).Warn("Could not forward notification to Dockge")

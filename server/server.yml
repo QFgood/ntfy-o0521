@@ -588,6 +588,10 @@
 # log-file:
 
 # Forward published messages to a Dockge notification endpoint. An empty topic list forwards all topics.
+# Dockge may replace the startup values below via GET/PUT /v1/dockge/config
+# using an ntfy administrator account. Runtime settings take precedence and
+# are stored in dockge-forward.json beside auth-file (or cache-file).
+# dockge-forward-file: /var/cache/ntfy/dockge-forward.json
 # dockge-forward-url: http://dockge:5001/api/notifications/push
 # dockge-forward-token: your-dockge-notify-token
 # dockge-forward-topics: dockdesk,mediary-scout,system

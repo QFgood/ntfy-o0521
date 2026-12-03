@@ -79,6 +79,7 @@ var flagsServe = append(
 	altsrc.NewBoolFlag(&cli.BoolFlag{Name: "enable-login", Aliases: []string{"enable_login"}, EnvVars: []string{"NTFY_ENABLE_LOGIN"}, Value: false, Usage: "allows users to log in via the web app, or API"}),
 	altsrc.NewBoolFlag(&cli.BoolFlag{Name: "enable-reservations", Aliases: []string{"enable_reservations"}, EnvVars: []string{"NTFY_ENABLE_RESERVATIONS"}, Value: false, Usage: "allows users to reserve topics (if their tier allows it)"}),
 	altsrc.NewBoolFlag(&cli.BoolFlag{Name: "require-login", Aliases: []string{"require_login"}, EnvVars: []string{"NTFY_REQUIRE_LOGIN"}, Value: false, Usage: "all actions via the web app requires a login"}),
+	altsrc.NewStringFlag(&cli.StringFlag{Name: "dockge-forward-file", EnvVars: []string{"NTFY_DOCKGE_FORWARD_FILE"}, Usage: "persistent Dockge relay configuration path"}),
 	altsrc.NewStringFlag(&cli.StringFlag{Name: "dockge-forward-url", EnvVars: []string{"NTFY_DOCKGE_FORWARD_URL"}, Usage: "Dockge notification push endpoint URL"}),
 	altsrc.NewStringFlag(&cli.StringFlag{Name: "dockge-forward-token", EnvVars: []string{"NTFY_DOCKGE_FORWARD_TOKEN"}, Usage: "Bearer token for the Dockge notification push endpoint"}),
 	altsrc.NewStringFlag(&cli.StringFlag{Name: "dockge-forward-topics", EnvVars: []string{"NTFY_DOCKGE_FORWARD_TOPICS"}, Usage: "comma-separated topic allowlist for Dockge forwarding (empty forwards all)"}),
@@ -573,6 +574,7 @@ func execServe(c *cli.Context) error {
 	conf.ManagerInterval = managerInterval
 	conf.DisallowedTopics = disallowedTopics
 	conf.WebRoot = webRoot
+	conf.DockgeForwardFile = c.String("dockge-forward-file")
 	conf.DockgeForwardURL = c.String("dockge-forward-url")
 	conf.DockgeForwardToken = c.String("dockge-forward-token")
 	conf.DockgeForwardTopics = c.String("dockge-forward-topics")

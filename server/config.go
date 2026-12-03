@@ -178,6 +178,7 @@ type Config struct {
 	FirebaseKeepaliveInterval            time.Duration
 	FirebasePollInterval                 time.Duration
 	FirebaseQuotaExceededPenaltyDuration time.Duration
+	DockgeForwardFile                    string
 	DockgeForwardURL                     string
 	DockgeForwardToken                   string
 	DockgeForwardTopics                  string

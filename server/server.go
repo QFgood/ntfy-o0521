@@ -53,6 +53,7 @@ import (
 // Server is the main server, providing the UI and API for ntfy
 type Server struct {
 	config            *Config
+	dockgeForward     *dockgeForwardState
 	db                *db.DB          // Shared PostgreSQL connection pool (with optional replicas), nil when using SQLite
 	cluster           cluster.Cluster // Fans messages out to peer cluster nodes (nop when not clustered)
 	httpServers       []*http.Server
@@ -201,6 +202,10 @@ const (
 // New instantiates a new Server. It creates the cache and adds a Firebase
 // subscriber (if configured).
 func New(conf *Config) (*Server, error) {
+	dockgeForward, err := loadDockgeForward(conf)
+	if err != nil {
+		return nil, err
+	}
 	var sender mail.Sender
 	if conf.SMTPSenderAddr != "" {
 		sender = mail.NewSender(&mail.Config{
@@ -296,6 +301,7 @@ func New(conf *Config) (*Server, error) {
 	}
 	s := &Server{
 		config:          conf,
+		dockgeForward:   dockgeForward,
 		db:              pool,
 		messageCache:    messageCache,
 		webPush:         wp,
@@ -775,6 +781,8 @@ func (s *Server) handleInternal(w http.ResponseWriter, r *http.Request, v *visit
 		return s.handleHealth(w, r, v)
 	} else if r.Method == http.MethodGet && r.URL.Path == apiReadyPath {
 		return s.handleReady(w, r, v)
+	} else if r.URL.Path == "/v1/dockge/config" {
+		return s.handleDockgeForwardConfig(w, r, v)
 	} else if r.Method == http.MethodGet && r.URL.Path == apiVersionPath {
 		return s.ensureAdmin(s.handleVersion)(w, r, v)
 	} else if r.Method == http.MethodGet && r.URL.Path == apiConfigPath {

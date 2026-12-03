@@ -1233,6 +1233,9 @@ func (s *Server) handlePublishInternal(w http.ResponseWriter, r *http.Request, v
 		metrics.UnifiedPushPublishedSuccess.Inc()
 	}
 	metrics.MessagePublishDurationMillis.Set(float64(time.Since(start).Milliseconds()))
+	if !delayed {
+		s.forwardDockgeNotification(m)
+	}
 	return m, nil
 }
 
@@ -2345,6 +2348,7 @@ func (s *Server) sendDelayedMessage(v *visitor, m *model.Message) error {
 	if err := s.messageCache.MarkPublished(m); err != nil {
 		return err
 	}
+	s.forwardDockgeNotification(m)
 	return nil
 }
 

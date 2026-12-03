@@ -178,6 +178,9 @@ type Config struct {
 	FirebaseKeepaliveInterval            time.Duration
 	FirebasePollInterval                 time.Duration
 	FirebaseQuotaExceededPenaltyDuration time.Duration
+	DockgeForwardURL                     string
+	DockgeForwardToken                   string
+	DockgeForwardTopics                  string
 	UpstreamBaseURL                      string
 	UpstreamAccessToken                  string
 	SMTPSenderAddr                       string
